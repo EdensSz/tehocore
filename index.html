@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TehoCore – EMS-vatsavyö | Kiinteämpi vatsa 15 minuutissa päivässä</title>
+<meta name="description" content="TehoCore-vatsavyö treenaa vatsalihaksia EMS-tekniikalla 15 minuutissa päivässä, kädet vapaina. 30 päivän tyytyväisyystakuu ja toimitus koko Suomeen.">
+<link rel="canonical" href="https://www.tehocore.fi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TehoCore">
+<meta property="og:title" content="TehoCore – EMS-vatsavyö | Kiinteämpi vatsa 15 minuutissa päivässä">
+<meta property="og:description" content="TehoCore-vatsavyö treenaa vatsalihaksia EMS-tekniikalla 15 minuutissa päivässä, kädet vapaina. 30 päivän tyytyväisyystakuu ja toimitus koko Suomeen.">
+<meta property="og:url" content="https://www.tehocore.fi/">
+<meta property="og:image" content="https://www.tehocore.fi/img/og.jpg">
+<meta property="og:locale" content="fi_FI">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ===== GALERIE AUTONOME (BLOQUE L'INJECTION DE TC.JS) ===== */
+.tc-gal {
+  width: 100%;
+  min-width: 0;
+}
+.tc-gal__main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e6e6ee;
+}
+.tc-gal__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tc-gal__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e0e0e8;
+  color: #111;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.tc-gal__nav--prev { left: 10px; }
+.tc-gal__nav--next { right: 10px; }
+.tc-gal__count {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(17, 17, 26, 0.75);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  z-index: 3;
+}
+.tc-gal__thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 767px) {
+  .tc-gal__thumbs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tc-gal__thumbs::-webkit-scrollbar { display: none; }
+}
+.tc-gal__thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .tc-gal__thumb { width: 64px; height: 64px; }
+}
+.tc-gal__thumb.is-active {
+  border-color: #FF5500;
+}
+.tc-gal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+</style>
+<script src="config.js" defer></script>
+<script src="assets/tc.js" defer></script>
+<script src="assets/ar.js" defer></script>
+</head>
+<body>
+<a class="tc-skip" href="#main">Siirry sisältöön</a>
+<aside class="ar ar-offer" data-ar-hide-on-end>
+  <div class="ar-offer__in">
+    <div class="ar-offer__txt">
+      <div class="ar-offer__title" data-tc="offer.title">⚡ Joulutarjous</div><div class="ar-offer__sub" data-tc="offer.subtitle">–40 % jouluun asti</div></div><div class="ar-cd" data-ar-countdown="2026-12-24T23:59:00+02:00">
+        <div class="ar-cd__b"><span class="ar-cd__n" data-d>00</span><span class="ar-cd__l">Pv</span></div>:
+        <div class="ar-cd__b"><span class="ar-cd__n" data-h>00</span><span class="ar-cd__l">H</span></div>:
+        <div class="ar-cd__b"><span class="ar-cd__n" data-m>00</span><span class="ar-cd__l">Min</span></div>:
+        <div class="ar-cd__b"><span class="ar-cd__n" data-s>00</span><span class="ar-cd__l">S</span></div>
+      </div></div>
+</aside>
+
+
+<header class="tc-header">
+  <div class="tc-header__in">
+    <button class="tc-burger" type="button" data-tc-burger aria-label="Valikko" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="tc-logo" href="index.html" aria-label="TehoCore etusivu">Teho<span>Core</span></a>
+    <nav class="tc-nav" aria-label="Päävalikko">
+      <a href="tuote.html">TehoCore-vyö</a>
+      <a href="index.html#miten">Miten se toimii</a>
+      <a href="arvostelut.html">Arvostelut</a>
+      <a href="tuote.html#faq">Usein kysyttyä</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>
+    <a class="tc-buy" href="tuote.html#ar-produit">Tilaa</a>
+  </div>
+  <nav class="tc-menu" aria-label="Mobiilivalikko">
+    <a href="tuote.html">TehoCore-vyö</a>
+    <a href="index.html#miten">Miten se toimii</a>
+    <a href="arvostelut.html">Arvostelut</a>
+    <a href="tuote.html#faq">Usein kysyttyä</a>
+    <a href="yhteystiedot.html">Yhteystiedot</a>
+    <a href="toimitusehdot.html">Toimitus ja palautukset</a>
+  </nav>
+</header>
+<main id="main">
+<section class="ar ar-hero"><picture><source media="(max-width: 749px)" srcset="img/hero-mobile.jpg"><img class="ar-hero__bg" src="img/hero.jpg" alt="TehoCore-vatsavyö käytössä" width="2000" height="1250" fetchpriority="high">
+    </picture><div class="ar-hero__live" data-ar-hide-on-end><span hidden data-ar-countdown="2026-12-24T23:59:00+02:00"></span><b data-tc="offer.badgeTop">–40 %</b><small data-tc="offer.badgeBottom">Joulu</small></div><div class="ar-container ar-hero__in">
+    <span class="ar-pill" data-tc-rating hidden><span class="ar-stars ar-stars--green">★★★★★</span><span><b><span data-tc-rating-value></span>/5</b> · <span data-tc-rating-count></span> arvostelun perusteella</span></span>
+    <h2 class="ar-hero__title">Kiinteämpi vatsa <em>15 minuutissa</em> päivässä – ilman vatsarutistuksia</h2><p class="ar-hero__text">EMS-tekniikka treenaa vatsan syviä lihaksia, kun teet samalla muuta.</p><a class="ar-btn" href="#ar-produit">Haluan kiinteän vatsan →</a><div class="ar-hero__note"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+<span>Kokeile maksutta 30 päivän ajan</span></div></div>
+</section>
+
+
+
+<span id="ar-produit"></span>
+<div class="ar ar-product" data-ar-product data-tc-home id="ar-p-index-produit">
+  <div class="ar-container ar-product__grid">
+    <!-- GALERIE AUTONOME VERROUILLÉE SUR LES 17 IMAGES -->
+    <div class="tc-gal" id="tc-custom-gallery">
+      <div class="tc-gal__main">
+        <img id="tc-main-img" src="img/tarina-1.jpg" alt="TehoCore-vatsavyö" width="1100" height="1100" fetchpriority="high">
+        <button type="button" class="tc-gal__nav tc-gal__nav--prev" id="tc-gal-prev" aria-label="Edellinen kuva">‹</button>
+        <button type="button" class="tc-gal__nav tc-gal__nav--next" id="tc-gal-next" aria-label="Seuraava kuva">›</button>
+        <div class="tc-gal__count"><span id="tc-gal-cur">1</span>/17</div>
+      </div>
+      <div class="tc-gal__thumbs" id="tc-thumbs-list"></div>
+    </div>
+
+    <div class="ar-buy"><div class="ar-techno" ><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-6 3 12 3-9 2 3h6"/></svg>
+<div><p><strong>Sähköinen lihasstimulaatio (EMS)</strong>: samaa tekniikkaa käytetään kuntoutuksessa ja urheiluvalmennuksessa.</p></div>
+            </div><div class="ar-rating" data-tc-rating hidden>
+              <span class="ar-stars" aria-hidden="true">★★★★★</span>
+              <span><b><span data-tc-rating-value></span>/5</b> · <span data-tc-rating-count></span> varmennettua arvostelua</span>
+            </div><h2 class="ar-title" >TehoCore-vatsavyö</h2><div class="ar-desc" ><p>Kiinteämmät vatsalihakset EMS-tekniikalla – ilman kuntosalia ja ilman, että arkesi muuttuu.</p></div><div class="ar-check" ><span class="ar-check__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span><div><p><strong>Kiinteyttää vatsaa</strong> iästä riippumatta</p></div></div><div class="ar-check" ><span class="ar-check__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span><div><p><strong>Muokkaa vatsalihaksia</strong> syvältä</p></div></div><div class="ar-check" ><span class="ar-check__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span><div><p>Siistimpi siluetti <strong>vaatteiden alla</strong></p></div></div><div class="ar-check" ><span class="ar-check__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span><div><p><strong>15 min päivässä</strong>, kädet vapaina</p></div></div><div class="ar-check" ><span class="ar-check__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span><div><p>Sopii <strong>kaikille vartalotyypeille</strong></p></div></div><div class="ar-variants ar-variants--orange" role="radiogroup" aria-label="Paketti" ><label class="ar-variant is-active" data-ar-variant="1">
+                  <input type="radio" name="ar-v-index-produit" value="1" checked><div class="ar-variant__row">
+                    <span class="ar-variant__radio" aria-hidden="true"></span><span></span><span class="ar-variant__name">TehoCore-vyö</span>
+                    <span class="ar-variant__price">69,00 €<s>129,00 €</s></span>
+                  </div><span class="ar-save">Säästä 60,00 €</span></label><label class="ar-variant" data-ar-variant="2">
+                  <input type="radio" name="ar-v-index-produit" value="2"><div class="ar-variant__row">
+                    <span class="ar-variant__radio" aria-hidden="true"></span><span></span><span class="ar-variant__name">Täydellinen setti (vyö + käsivarret)</span>
+                    <span class="ar-variant__price">99,00 €<s>189,00 €</s></span>
+                  </div><span class="ar-save">Säästä 90,00 €</span></label><label class="ar-variant" data-ar-variant="3">
+                  <input type="radio" name="ar-v-index-produit" value="3"><span class="ar-variant__badge">Suosituin</span><div class="ar-variant__row">
+                    <span class="ar-variant__radio" aria-hidden="true"></span><span></span><span class="ar-variant__name">Ultra-setti (vyö + käsivarret + jalat)</span>
+                    <span class="ar-variant__price">149,00 €<s>289,00 €</s></span>
+                  </div><span class="ar-save">Säästä 140,00 €</span></label></div><div class="ar-tl" data-ar-tl data-ship="1" data-deliver="4" >
+              <div class="ar-tl__step"><div class="ar-tl__dot"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+</div><b class="ar-tl__d" data-ar-date>—</b><span class="ar-tl__l">Tilaus</span></div>
+              <div class="ar-tl__step"><div class="ar-tl__dot"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+</div><b class="ar-tl__d" data-ar-date>—</b><span class="ar-tl__l">Lähetys</span></div>
+              <div class="ar-tl__step"><div class="ar-tl__dot"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+</div><b class="ar-tl__d" data-ar-date>—</b><span class="ar-tl__l">Perillä</span></div>
+            </div><button type="button" class="ar-cta ar-cta--orange" data-ar-cta data-ar-cta-main data-label="Tilaa nyt" >Tilaa nyt</button>
+            <p class="ar-error" data-ar-error hidden></p><div class="ar-stockbar" data-ar-stock data-threshold="10" hidden >
+                <div class="ar-stockbar__t">Enää <b data-ar-stock-n></b> kpl jäljellä tähän hintaan</div>
+                <div class="ar-stockbar__track"><div class="ar-stockbar__fill"></div></div>
+              </div><div class="ar-guar--line" ><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+<span>Tyytyväisyystakuu · Kokeile maksutta 30 päivän ajan</span></div></div>
+  </div><script type="application/json" data-ar-json>
+    {
+      "current": 1,
+      "afterAdd": "cart",
+      "variants": [{"id":1,"title":"TehoCore-vyö","price":6900,"compare":12900,"available":true,"tracked":false,"qty":0,"image":"img/paketti-1.png"},{"id":2,"title":"Täydellinen setti (vyö + käsivarret)","price":9900,"compare":18900,"available":true,"tracked":false,"qty":0,"image":"img/paketti-2.png"},{"id":3,"title":"Ultra-setti (vyö + käsivarret + jalat)","price":14900,"compare":28900,"available":true,"tracked":false,"qty":0,"image":"img/paketti-3.png"}]
+    }
+  </script>
+</div>
+
+
+
+<div class="ar ar-stories" data-tc-stories-section hidden>
+  <div class="ar-stories__row" data-tc-stories></div>
+</div>
+
+<div class="ar ar-product" style="padding: 8px 0 24px">
+  <div class="ar-container"><div class="ar-accs" style="max-width:820px;margin:0 auto"><details class="ar-acc" ><summary>Miten se toimii?</summary><div class="ar-acc__b"><p>Vyö lähettää kevyitä sähköimpulsseja, jotka saavat vatsalihakset supistumaan kuin treenatessa. Valitset ohjelman, säädät voimakkuuden, ja vyö tekee työtä 15 minuutin ajan.</p></div></details><details class="ar-acc" ><summary>Kokeile 30 päivää</summary><div class="ar-acc__b"><p>Testaa TehoCore-vyötä kotona 30 päivän ajan. Jos se ei sovi sinulle, kirjoita meille: järjestämme palautuksen ja palautamme rahasi kokonaan.</p></div></details><details class="ar-acc" ><summary>Pakkauksen sisältö</summary><div class="ar-acc__b"><ul><li>1 TehoCore-vatsavyö</li><li>Käsivarsi- ja/tai jalkastimulaattorit valitun paketin mukaan</li><li>Latausjohto</li><li>Pikaopas</li></ul></div></details><details class="ar-acc" ><summary>Toimitus ja palautukset</summary><div class="ar-acc__b"><p>Lähetämme tilauksen 1–2 arkipäivän kuluessa seurantakoodin kanssa. Toimitus Suomeen kestää 4–7 arkipäivää. Palautusoikeus 30 päivää.</p></div></details></div></div>
+</div>
+<div class="ar ar-reviews" id="avis" data-tc-reviews-section hidden>
+  <div class="ar-reviews__head">
+    <div class="ar-rating" data-tc-rating hidden><span class="ar-stars">★★★★★</span><span><b><span data-tc-rating-value></span>/5</b> · <span data-tc-rating-count></span> varmennettua arvostelua</span></div>
+    <h2 class="ar-h-caps">He valitsivat TehoCoren</h2>
+  </div>
+  <div class="ar-reviews__row" data-tc-reviews></div>
+</div>
+
+<span id="miten"></span><section class="ar ar-sec">
+  <div class="ar-container">
+    <div class="ar-head">
+      <h2 class="ar-h2">Vatsalihaksesi tekevät töitä, kun elät arkeasi</h2><p class="ar-sub">EMS-tekniikka supistaa vatsalihaksiasi ilman, että liikut. Kolme vaihetta, ja treeni alkaa.</p></div>
+    <div class="ar-steps"><div class="ar-step" ><div class="ar-step__n">1</div>
+          <h3>Pue vyö ylle</h3>
+          <p>Kostuta elektrodit, aseta vyö vyötärölle ja säädä hihna. 30 sekuntia.</p>
+        </div><div class="ar-step" ><div class="ar-step__n">2</div>
+          <h3>Valitse ohjelma</h3>
+          <p>Käynnistä, valitse ohjelma ja säädä voimakkuus tuntemuksesi mukaan.</p>
+        </div><div class="ar-step" ><div class="ar-step__n">3</div>
+          <h3>Anna vyön tehdä työ</h3>
+          <p>15 minuutin kuluttua treeni päättyy itsestään. Sinun ei tarvinnut tehdä mitään.</p>
+        </div></div>
+  </div>
+</section>
+
+
+<section class="ar ar-sec ar-sec--dark">
+  <div class="ar-container">
+    <div class="ar-head"><h2 class="ar-h-caps">Ammattitason ominaisuudet <em>•</em> kaikille</h2></div>
+    <div class="ar-feat"><div class="ar-feat__img"><img src="img/ominaisuudet.jpg" alt="TehoCore-vyö ja ohjausyksikkö" width="1000" height="1000" loading="lazy"></div><div class="ar-feat__grid"><div class="ar-stat" >
+            <svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/></svg>
+
+            <div class="ar-stat__n">30<small>tasoa</small></div>
+            <div class="ar-stat__l">Voimakkuustasot</div>
+            <p class="ar-stat__d">Aloittelijasta kokeneeseen urheilijaan – etene omaan tahtiisi.</p>
+          </div><div class="ar-stat" >
+            <svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+
+            <div class="ar-stat__n">15<small>min</small></div>
+            <div class="ar-stat__l">Treeniä kohden</div>
+            <p class="ar-stat__d">Yksi treeni päivässä riittää, ja ohjelma pysähtyy itsestään.</p>
+          </div><div class="ar-stat" >
+            <svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+
+            <div class="ar-stat__n">10<small>ohjelmaa</small></div>
+            <div class="ar-stat__l">Ohjelmat</div>
+            <p class="ar-stat__d">Kiinteytys, rentoutus, kestävyys… ohjelma jokaiseen tavoitteeseen.</p>
+          </div><div class="ar-stat" >
+            <svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M5 10h8v4H5z" fill="currentColor" stroke="none"/></svg>
+
+            <div class="ar-stat__n">5<small>h</small></div>
+            <div class="ar-stat__l">Akunkesto</div>
+            <p class="ar-stat__d">Useiden viikkojen päivittäiset treenit yhdellä latauksella.</p>
+          </div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ar ar-sec">
+  <div class="ar-container">
+    <div class="ar-head"><h2 class="ar-h2">Kaikki, mitä saat 15 minuutissa päivässä</h2></div>
+    <div class="ar-bens"><div class="ar-ben" >
+          <div class="ar-ben__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+</div>
+          <h3>Treenaa vatsalihaksia syvältä</h3>
+          <p>EMS aktivoi myös syvät lihakset (poikittaiset ja vinot vatsalihakset), joihin vatsarutistukset eivät juuri yllä.</p>
+        </div><div class="ar-ben" >
+          <div class="ar-ben__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4.2 2.5-5.3 0 2 .9 3.3 2 3.6C10.5 9.5 10 6 12 3z"/></svg>
+</div>
+          <h3>Kiinteämpi vatsa</h3>
+          <p>Treeni treeniltä vatsalihakset vahvistuvat ja vatsa kiinteytyy.</p>
+        </div><div class="ar-ben" >
+          <div class="ar-ben__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/></svg>
+</div>
+          <h3>Muotoutuneempi vyötärö</h3>
+          <p>Kiinteämmät vatsalihakset tukevat vatsaa paremmin ja hoikistavat siluettia.</p>
+        </div><div class="ar-ben" >
+          <div class="ar-ben__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+</div>
+          <h3>Lisää itsevarmuutta</h3>
+          <p>T-paita istuu paremmin, ryhti paranee, ja sen näkee peilistä.</p>
+        </div><div class="ar-ben" >
+          <div class="ar-ben__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+</div>
+          <h3>Tuntuu jo ensimmäisellä kerralla</h3>
+          <p>Tunnet vatsalihasten supistuvan jo ensimmäisinä minuutteina.</p>
+        </div><div class="ar-ben" >
+          <div class="ar-ben__ic"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+</div>
+          <h3>Käytettävissä missä vain</h3>
+          <p>Sohvalla, etätöissä, keittiössä. Kevyt ja huomaamaton vyö sopeutuu elämääsi.</p>
+        </div></div>
+  </div>
+</section>
+
+
+<section class="ar ar-sec ar-sec--dark">
+  <div class="ar-container"><p class="ar-eyebrow">Tieteellisesti tutkittu</p><h2 class="ar-h-caps">EMS-tekniikan teho on tutkittu</h2><p class="ar-sub" style="font-size:15px;color:rgba(255,255,255,.9)">Yhdysvaltalaisessa tutkimuksessa 24 henkilöä käytti EMS-vatsavyötä viisi kertaa viikossa kahdeksan viikon ajan. Tulokset lähtötasoon verrattuna:</p><div class="ar-rings"><div class="ar-ring" data-ar-ring="58" >
+          <div class="ar-ring__c">
+            <svg viewBox="0 0 72 72"><circle class="ar-ring__bg" cx="36" cy="36" r="32"/><circle class="ar-ring__fg" cx="36" cy="36" r="32"/></svg>
+            <span class="ar-ring__v">+58 %</span>
+          </div>
+          <div class="ar-ring__t"><p><strong>Vatsalihasten voima</strong> kasvoi kahdeksassa viikossa.</p></div>
+        </div><div class="ar-ring" data-ar-ring="100" >
+          <div class="ar-ring__c">
+            <svg viewBox="0 0 72 72"><circle class="ar-ring__bg" cx="36" cy="36" r="32"/><circle class="ar-ring__fg" cx="36" cy="36" r="32"/></svg>
+            <span class="ar-ring__v">+100 %</span>
+          </div>
+          <div class="ar-ring__t"><p><strong>Vatsalihasten kestävyys</strong> kaksinkertaistui (verrokkiryhmä +28 %).</p></div>
+        </div><div class="ar-ring" data-ar-ring="100" >
+          <div class="ar-ring__c">
+            <svg viewBox="0 0 72 72"><circle class="ar-ring__bg" cx="36" cy="36" r="32"/><circle class="ar-ring__fg" cx="36" cy="36" r="32"/></svg>
+            <span class="ar-ring__v">24/24</span>
+          </div>
+          <div class="ar-ring__t"><p><strong>Kaikki osallistujat</strong> kokivat keskivartalonsa kiinteämmäksi ja jäntevämmäksi.</p></div>
+        </div></div><p class="ar-src">Lähde: Porcari JP ym. (2005). The Effects of Neuromuscular Electrical Stimulation Training on Abdominal Strength, Endurance, and Selected Anthropometric Measures. Journal of Sports Science & Medicine 4(1): 66–75. Tutkimuksessa käytettiin toisen valmistajan EMS-vatsavyötä: tulokset kuvaavat EMS-tekniikkaa yleisesti, eivät TehoCore-vyötä.</p><div class="ar-center"><a class="ar-btn" href="#ar-produit">Haluan kiinteän vatsan →</a></div></div>
+</section>
+
+
+<span id="tarina"></span><section class="ar ar-sec ar-sec--white ar-story-sec">
+  <div class="ar-container ar-storygrid">
+    <div>
+      <h2 class="ar-h2">Turhautumisesta tehtäväksi.</h2><p class="ar-storyq">”Halusimme vain tuntea olomme paremmaksi omassa kehossamme. Emme halunneet urheilijoiksi emmekä viettää tunteja salilla. Halusimme vain katsoa peiliin ja sanoa: tunnen oloni hyväksi.”</p><div class="ar-storyimg"><img src="img/tiimi.jpg" alt="TehoCore-tiimi" width="1000" height="1111" loading="lazy"></div></div>
+    <div>
+      <div class="ar-storytxt"><p>Muutama vuosi sitten TehoCore-brändiä ei ollut olemassa. Oli vain turhautuminen, jonka moni aktiivinen mies tuntee: halu pitää huolta kehostaan ilman aikaa tai energiaa panostaa siihen kunnolla.</p><p>Kokeiltuamme täysiä kuntosaleja ja monimutkaisia ohjelmia esitimme itsellemme yksinkertaisen kysymyksen: <strong>entä jos vika onkin ratkaisuissa eikä meissä?</strong></p><p>TehoCore on vastauksemme: 15 minuutin rutiini, joka sopii oikeaan elämään.</p></div><p class="ar-storysig">Sitoutuneesti – <b>TehoCore-tiimi</b></p></div>
+  </div>
+</section>
+
+
+<section class="ar ar-sec ar-sec--white" id="faq">
+  <div class="ar-container">
+    <div class="ar-head"><h2 class="ar-h2">Kysymyksesi – vastauksemme</h2></div>
+    <div class="ar-faq"><details class="ar-faq__i" ><summary>Toimiiko se oikeasti?</summary><div class="ar-faq__b"><p>Sähköistä lihasstimulaatiota (EMS) on käytetty fysioterapiassa vuosikymmeniä lihasten harjoittamiseen. TehoCore soveltaa samaa periaatetta vatsalihaksiin. Näkyvien tulosten saamiseksi yhdistä se tasapainoiseen ruokavalioon ja liikuntaan.</p></div></details><details class="ar-faq__i" ><summary>Mikä erottaa sen halpavöistä?</summary><div class="ar-faq__b"><p>Signaalin tarkkuus, voimakkuustasojen määrä ja uudelleenkäytettävät elektrodit: ei geelityynyjä, joita pitäisi ostaa jatkuvasti lisää.</p></div></details><details class="ar-faq__i" ><summary>Miten vyötä hoidetaan?</summary><div class="ar-faq__b"><p>Pyyhi vyö kevyesti kostealla liinalla jokaisen käyttökerran jälkeen. Älä upota sitä veteen äläkä pese sitä koneessa.</p></div></details><details class="ar-faq__i" ><summary>Sattuuko se?</summary><div class="ar-faq__b"><p>Ei. Tunnet kihelmöintiä ja lihassupistuksia, kuten lihastyössä. Aloita tasolta 1 ja nosta voimakkuutta vähitellen.</p></div></details><details class="ar-faq__i" ><summary>Milloin ensimmäiset tulokset näkyvät?</summary><div class="ar-faq__b"><p>Se riippuu henkilöstä, säännöllisyydestä ja elintavoista. Suosittelemme viittä 15 minuutin treeniä viikossa vähintään kuukauden ajan.</p></div></details><details class="ar-faq__i" ><summary>Voinko käyttää sitä, vaikka en urheile?</summary><div class="ar-faq__b"><p>Kyllä, juuri siihen se on tehty: mitään kuntopohjaa ei tarvita. Aloita rauhallisesti ja nosta voimakkuutta treeni treeniltä.</p></div></details><details class="ar-faq__i" ><summary>Minkä koon valitsen?</summary><div class="ar-faq__b"><p>Yksi koko: hihna on säädettävä ja sopii useimmille vyötärönympäryksille. Jatkohihnan saa pyynnöstä.</p></div></details><details class="ar-faq__i" ><summary>Entä jos vyö ei sovi minulle?</summary><div class="ar-faq__b"><p>Sinulla on 30 päivää aikaa kokeilla. Kirjoita meille, niin palautamme rahasi kokonaan.</p></div></details><details class="ar-faq__i" ><summary>Mikä on kaupan päälle tuleva ohjelma?</summary><div class="ar-faq__b"><p>Digitaalinen opas (PDF), joka lähetetään sähköpostitse tilauksen jälkeen. Siinä on helppoja kotiharjoituksia treeniesi tueksi.</p></div></details><details class="ar-faq__i" ><summary>Miten vyötä käytetään?</summary><div class="ar-faq__b"><p>1. Kostuta elektrodit kevyesti suihkeella. 2. Aseta vyö vyötärön ympärille. 3. Käynnistä, valitse ohjelma ja säädä voimakkuus. 4. Anna vyön tehdä työ 15 minuutin ajan.</p></div></details><details class="ar-faq__i" ><summary>Voinko antaa sen lahjaksi?</summary><div class="ar-faq__b"><p>Tietysti. Se on omaperäinen lahja syntymäpäiväksi tai jouluksi. Kirjoita meille, jos haluat mukaan henkilökohtaisen viestin.</p></div></details></div>
+  </div>
+</section>
+</main>
+<footer class="ar ar-foot"><div class="ar-foot__trust"><div class="ar-foot__tr" ><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+<b>Lähetys 24–48 h</b><span>Seurantakoodi mukana</span></div><div class="ar-foot__tr" ><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+<b>Tyytyväisyystakuu</b><span>30 päivän takuu</span></div><div class="ar-foot__tr" ><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+<b>Toimitus 4–7 arkipäivää</b><span>Toimitus koko Suomeen</span></div><div class="ar-foot__tr" ><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+<b>Asiakaspalvelu 7 pv/vko</b><span><span data-tc="company.email">asiakaspalvelu@tehocore.fi</span></span></div></div><div class="ar-foot__brand"><div class="ar-foot__logo">Teho<span>Core</span></div><p class="ar-foot__about">TehoCore syntyi yksinkertaisesta ajatuksesta: tehdä vatsalihasten vahvistamisesta helpompaa, tehokkaampaa ja motivoivampaa arjessa.</p></div>
+  <div class="ar-foot__cols">
+    <div class="ar-foot__col">
+      <p class="ar-foot__h">Valikko</p>
+      <a href="tuote.html">TehoCore-vyö</a>
+      <a href="arvostelut.html">Arvostelut</a>
+      <a href="index.html#tarina">Tarinamme</a>
+      <a href="tuote.html#faq">Usein kysyttyä</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </div><div class="ar-foot__col">
+        <p class="ar-foot__h">Asiakaspalvelu auki</p>
+        <div class="ar-foot__hours"><div><span>Ma–pe</span><b>9.00–19.00</b></div><div><span>La</span><b>9.00–17.00</b></div><div><span>Su ja pyhäpäivät</span><b>Suljettu</b></div></div>
+      </div><div class="ar-foot__col" data-tc-social-col>
+        <p class="ar-foot__h">Seuraa meitä</p>
+        <div class="ar-foot__soc"><a href="#" data-tc-href="social.facebook" rel="noopener" target="_blank"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z" fill="currentColor" stroke="none"/></svg>
+ Facebook</a><a href="#" data-tc-href="social.instagram" rel="noopener" target="_blank"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
+ Instagram</a><a href="#" data-tc-href="social.tiktok" rel="noopener" target="_blank"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg>
+ TikTok</a></div>
+      </div><div class="ar-foot__col">
+      <p class="ar-foot__h">Ehdot ja käytännöt</p><a href="toimitusehdot.html">Toimitusehdot</a><a href="toimitusehdot.html#peruuttamisoikeus">Peruuttamisoikeus</a><a href="tietosuojaseloste.html">Tietosuojaseloste</a><a href="#" data-tc-consent-reset>Evästeasetukset</a></div>
+  </div>
+  <div class="ar-foot__bottom">TehoCore · 100 % turvallinen maksu · © 2026</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var galleryImages = [
+    'img/tarina-1.jpg',
+    'img/galleria-02.jpg',
+    'img/galleria-03.jpg',
+    'img/galleria-04.jpg',
+    'img/galleria-05.jpg',
+    'img/galleria-06.jpg',
+    'img/galleria-07.jpg',
+    'img/galleria-08.jpg',
+    'img/galleria-09.jpg',
+    'img/galleria-10.jpg',
+    'img/galleria-11.jpg',
+    'img/galleria-12.jpg',
+    'img/galleria-13.jpg',
+    'img/galleria-14.jpg',
+    'img/galleria-15.jpg',
+    'img/galleria-16.jpg',
+    'img/galleria-17.jpg'
+  ];
+
+  var thumbsContainer = document.getElementById('tc-thumbs-list');
+  var mainImg = document.getElementById('tc-main-img');
+  var curCounter = document.getElementById('tc-gal-cur');
+  var currentSlide = 0;
+
+  if (thumbsContainer) {
+    thumbsContainer.innerHTML = galleryImages.map(function(src, i) {
+      return '<button type="button" class="tc-gal__thumb' + (i === 0 ? ' is-active' : '') + '" data-idx="' + i + '" aria-label="Kuva ' + (i + 1) + '"><img src="' + src + '" alt="" loading="lazy"></button>';
+    }).join('');
+  }
+
+  function showSlide(idx) {
+    if (idx < 0) idx = galleryImages.length - 1;
+    if (idx >= galleryImages.length) idx = 0;
+    currentSlide = idx;
+    if (mainImg) mainImg.src = galleryImages[currentSlide];
+    if (curCounter) curCounter.textContent = String(currentSlide + 1);
+    document.querySelectorAll('#tc-thumbs-list .tc-gal__thumb').forEach(function(btn, i) {
+      btn.classList.toggle('is-active', i === currentSlide);
+    });
+  }
+
+  if (thumbsContainer) {
+    thumbsContainer.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tc-gal__thumb');
+      if (!btn) return;
+      showSlide(parseInt(btn.getAttribute('data-idx'), 10));
+    });
+  }
+
+  var prevBtn = document.getElementById('tc-gal-prev');
+  var nextBtn = document.getElementById('tc-gal-next');
+  if (prevBtn) prevBtn.addEventListener('click', function() { showSlide(currentSlide - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { showSlide(currentSlide + 1); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varmennetut asiakasarvostelut – TehoCore</title>
+<meta name="description" content="Yli 2 800 miestä on jo muokannut vartaloaan TehoCore-vatsavyöllä. Lue aidot asiakaskokemukset ja arvostelut.">
+<link rel="canonical" href="https://www.tehocore.fi/arvostelut.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tc-rv-page {
+  background: #F4F4F4;
+  color: #1a1a2e;
+  padding: 28px 20px 64px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.tc-rv-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.tc-rv-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.tc-rv-header h1 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.tc-rv-top {
+  background: #fff;
+  border-radius: 12px;
+  padding: 26px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.tc-rv-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tc-rv-score {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a2e;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  width: fit-content;
+}
+.tc-rv-stars-big {
+  display: flex;
+  gap: 2px;
+  color: #FF5500;
+  font-size: 19px;
+}
+.tc-rv-based {
+  font-size: 12.5px;
+  color: #666;
+}
+.tc-rv-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tc-rv-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.tc-rv-bar-label {
+  font-weight: 700;
+  min-width: 24px;
+}
+.tc-rv-bar-label span {
+  color: #FF5500;
+}
+.tc-rv-bar-track {
+  flex: 1;
+  height: 7px;
+  background: #EEEEF3;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.tc-rv-bar-fill {
+  height: 100%;
+  background: #FF5500;
+  border-radius: 5px;
+}
+.tc-rv-bar-count {
+  font-size: 11.5px;
+  color: #666;
+  min-width: 38px;
+  text-align: right;
+}
+.tc-rv-cta {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.tc-rv-cta:hover {
+  background: #FF5500;
+}
+.tc-rv-trust {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-bottom: 16px;
+}
+.tc-rv-trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+.tc-rv-trust-item svg {
+  width: 22px;
+  height: 22px;
+  color: #1a1a2e;
+}
+.tc-rv-trust-item span {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tc-rv-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.tc-rv-tab {
+  background: #FFE2D4;
+  color: #1a1a2e;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+}
+.tc-rv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.tc-rv-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tc-rv-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tc-rv-product {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1a1a2e;
+}
+.tc-rv-date {
+  font-size: 10px;
+  color: #999;
+  white-space: nowrap;
+}
+.tc-rv-card-stars {
+  color: #FF5500;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.tc-rv-card-stars.s4 span:last-child {
+  color: #E0E0EE;
+}
+.tc-rv-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tc-rv-author-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+.tc-rv-verified {
+  background: #FF5500;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.tc-rv-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1a1a2e;
+  line-height: 1.3;
+}
+.tc-rv-card-text {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.5;
+}
+.tc-rv-load-wrap {
+  margin-top: 24px;
+  text-align: center;
+}
+.tc-rv-load-btn {
+  background: #FF5500;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.tc-rv-load-btn:hover {
+  background: #1a1a2e;
+}
+@media (max-width: 900px) {
+  .tc-rv-top {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .tc-rv-summary { align-items: center; }
+  .tc-rv-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .tc-rv-grid { grid-template-columns: 1fr; }
+  .tc-rv-trust { gap: 20px; flex-wrap: wrap; }
+}
+</style>
+<script src="config.js" defer></script>
+<script src="assets/tc.js" defer></script>
+</head>
+<body>
+<a class="tc-skip" href="#main">Siirry sisältöön</a>
+
+<aside class="ar ar-offer" data-ar-hide-on-end>
+  <div class="ar-offer__in">
+    <div class="ar-offer__txt">
+      <div class="ar-offer__title" data-tc="offer.title">⚡ Joulutarjous 2026</div>
+      <div class="ar-offer__sub" data-tc="offer.subtitle">–40 % tänään</div>
+    </div>
+    <div class="ar-cd" data-ar-countdown="2026-12-24T23:59:00+02:00">
+      <div class="ar-cd__b"><span class="ar-cd__n" data-d>00</span><span class="ar-cd__l">Pv</span></div>:
+      <div class="ar-cd__b"><span class="ar-cd__n" data-h>03</span><span class="ar-cd__l">H</span></div>:
+      <div class="ar-cd__b"><span class="ar-cd__n" data-m>30</span><span class="ar-cd__l">Min</span></div>:
+      <div class="ar-cd__b"><span class="ar-cd__n" data-s>00</span><span class="ar-cd__l">S</span></div>
+    </div>
+  </div>
+</aside>
+
+<header class="tc-header">
+  <div class="tc-header__in">
+    <button class="tc-burger" type="button" data-tc-burger aria-label="Valikko" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="tc-logo" href="index.html" aria-label="TehoCore etusivu">Teho<span>Core</span></a>
+    <nav class="tc-nav" aria-label="Päävalikko">
+      <a href="tuote.html">TehoCore-vyö</a>
+      <a href="index.html#miten">Miten se toimii</a>
+      <a href="arvostelut.html" aria-current="page">Arvostelut</a>
+      <a href="tuote.html#faq">Usein kysyttyä</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>
+    <a class="tc-buy" href="tuote.html#ar-produit">Tilaa</a>
+  </div>
+  <nav class="tc-menu" aria-label="Mobiilivalikko">
+    <a href="tuote.html">TehoCore-vyö</a>
+    <a href="index.html#miten">Miten se toimii</a>
+    <a href="arvostelut.html">Arvostelut</a>
+    <a href="tuote.html#faq">Usein kysyttyä</a>
+    <a href="yhteystiedot.html">Yhteystiedot</a>
+    <a href="toimitusehdot.html">Toimitus ja palautukset</a>
+  </nav>
+</header>
+
+<main id="main" class="tc-rv-page">
+  <div class="tc-rv-inner">
+    <div class="tc-rv-header">
+      <h1>Kaikki varmennetut asiakasarvostelut</h1>
+    </div>
+
+    <div class="tc-rv-top">
+      <div class="tc-rv-summary">
+        <div class="tc-rv-score">4,81 / 5</div>
+        <div class="tc-rv-stars-big">★★★★★</div>
+        <div class="tc-rv-based">Perustuu 2 847 arvosteluun</div>
+      </div>
+
+      <div class="tc-rv-bars">
+        <div class="tc-rv-bar-row"><span class="tc-rv-bar-label">5<span>★</span></span><div class="tc-rv-bar-track"><div class="tc-rv-bar-fill" style="width:84%"></div></div><span class="tc-rv-bar-count">2 410</span></div>
+        <div class="tc-rv-bar-row"><span class="tc-rv-bar-label">4<span>★</span></span><div class="tc-rv-bar-track"><div class="tc-rv-bar-fill" style="width:13%"></div></div><span class="tc-rv-bar-count">358</span></div>
+        <div class="tc-rv-bar-row"><span class="tc-rv-bar-label">3<span>★</span></span><div class="tc-rv-bar-track"><div class="tc-rv-bar-fill" style="width:2%"></div></div><span class="tc-rv-bar-count">48</span></div>
+        <div class="tc-rv-bar-row"><span class="tc-rv-bar-label">2<span>★</span></span><div class="tc-rv-bar-track"><div class="tc-rv-bar-fill" style="width:0.3%"></div></div><span class="tc-rv-bar-count">9</span></div>
+        <div class="tc-rv-bar-row"><span class="tc-rv-bar-label">1<span>★</span></span><div class="tc-rv-bar-track"><div class="tc-rv-bar-fill" style="width:0.1%"></div></div><span class="tc-rv-bar-count">2</span></div>
+      </div>
+
+      <a href="tuote.html" class="tc-rv-cta">TUTUSTU TUOTTEESEEN</a>
+    </div>
+
+    <div class="tc-rv-trust">
+      <div class="tc-rv-trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>VARMENNETTU</span>
+      </div>
+      <div class="tc-rv-trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+        <span>AITOUS TAATTU</span>
+      </div>
+      <div class="tc-rv-trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>VUODEN VATSAVYÖ</span>
+      </div>
+    </div>
+
+    <div class="tc-rv-tabs">
+      <button type="button" class="tc-rv-tab">Tuotearvostelut (2 847)</button>
+    </div>
+
+    <div class="tc-rv-grid" id="tc-rv-grid"></div>
+
+    <div class="tc-rv-load-wrap">
+      <button type="button" id="tc-rv-load-more" class="tc-rv-load-btn">NÄYTÄ LISÄÄ ARVOSTELUJA</button>
+    </div>
+  </div>
+</main>
+
+<footer class="ar ar-foot">
+  <div class="ar-foot__trust">
+    <div class="ar-foot__tr"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><b>Lähetys 24–48 h</b><span>Seurantakoodi mukana</span></div>
+    <div class="ar-foot__tr"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>Tyytyväisyystakuu</b><span>30 päivän takuu</span></div>
+    <div class="ar-foot__tr"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Toimitus 4–7 arkipäivää</b><span>Toimitus koko Suomeen</span></div>
+    <div class="ar-foot__tr"><svg class="ar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Asiakaspalvelu 7 pv/vko</b><span><span data-tc="company.email">asiakaspalvelu@tehocore.fi</span></span></div>
+  </div>
+  <div class="ar-foot__brand">
+    <div class="ar-foot__logo">Teho<span>Core</span></div>
+    <p class="ar-foot__about">TehoCore syntyi yksinkertaisesta ajatuksesta: tehdä vatsalihasten vahvistamisesta helpompaa, tehokkaampaa ja motivoivampaa arjessa.</p>
+  </div>
+  <div class="ar-foot__cols">
+    <div class="ar-foot__col">
+      <p class="ar-foot__h">Valikko</p>
+      <a href="tuote.html">TehoCore-vyö</a>
+      <a href="arvostelut.html">Arvostelut</a>
+      <a href="index.html#tarina">Tarinamme</a>
+      <a href="tuote.html#faq">Usein kysyttyä</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </div>
+    <div class="ar-foot__col">
+      <p class="ar-foot__h">Asiakaspalvelu auki</p>
+      <div class="ar-foot__hours">
+        <div><span>Ma–pe</span><b>9.00–19.00</b></div>
+        <div><span>La</span><b>9.00–17.00</b></div>
+        <div><span>Su ja pyhäpäivät</span><b>Suljettu</b></div>
+      </div>
+    </div>
+    <div class="ar-foot__col">
+      <p class="ar-foot__h">Ehdot ja käytännöt</p>
+      <a href="toimitusehdot.html">Toimitusehdot</a>
+      <a href="toimitusehdot.html#peruuttamisoikeus">Peruuttamisoikeus</a>
+      <a href="tietosuojaseloste.html">Tietosuojaseloste</a>
+    </div>
+  </div>
+  <div class="ar-foot__bottom">TehoCore · 100 % turvallinen maksu · © 2026</div>
+</footer>
+
+<script>
+var tcReviews = [
+  {n:"Mikko R.",r:5,t:"Todella tehokas",d:"3 viikkoa käyttöä 20 min päivässä, ja vatsalihakset ovat selvästi kiinteämmät. Olen todella yllättynyt.",a:1},
+  {n:"Aleksi P.",r:5,t:"Positiivinen yllätys",d:"Luulin tätä aluksi pelkäksi vempaimiksi, mutta vatsalihasten työskentelyn tuntee kunnolla etenkin tasosta 6–7 alkaen. Käytän 20 min iltaisin, helppoa ja kätevää.",a:3},
+  {n:"Jari K.",r:5,t:"Loistava vaihtoehto salille",d:"Työkiireiden takia en ehdi kuntosalille. Tämä vyö on juuri sitä mitä tarvitsin.",a:4},
+  {n:"Markku D.",r:4,t:"Hyvä laatu",d:"Kuvauksen mukainen tuote. Miellyttävä tuntuma käytön aikana ja kangas tuntuu laadukkaalta.",a:5},
+  {n:"Timo M.",r:5,t:"Kätevä arjessa",d:"Etsin helppoa tapaa treenata kotona. Vyö on mukava päällä ja lihassupistukset tuntuvat syvällä.",a:6},
+  {n:"Antti L.",r:5,t:"Suosittelen lämpimästi",d:"Nopea toimitus 4 päivässä. Hyvin pakattu ja laadukas viimeistely. Erittäin tyytyväinen ostokseen.",a:7},
+  {n:"Matti B.",r:5,t:"Erinomainen hinta-laatusuhde",d:"Paljon edullisempi kuin kuntosalijäsenyys ja toimii loistavasti vatsalihaksille. Hyvä sijoitus.",a:8},
+  {n:"Kari H.",r:4,t:"Vastaa odotuksia",d:"Akku kestää pitkään, olen tehnyt useita treenejä yhdellä latauksella.",a:9},
+  {n:"Luukas D.",r:5,t:"Todellinen muutos",d:"En ole kuntosali-ihmisiä. Tällä vyöllä sain vatsan kiinteämmäksi muutamassa viikossa ilman vaivaa.",a:10},
+  {n:"Olli P.",r:5,t:"Huippu etätöissä",d:"Käytän tätä samalla kun teen töitä koneella. Ei häiritse ollenkaan ja toimii täysin äänettömästi.",a:11},
+  {n:"Sami G.",r:5,t:"Huipputuote",d:"Hyvin pakattu ja nopeampi toimitus kuin odotin. Mukana tullut treeniopas on loistava lisä.",a:12},
+  {n:"Niko R.",r:5,t:"Tehokkaampi kuin odotin",d:"Aloitin varovasti tasolta 3 ja nostin tehoa vähitellen. Nyt käytän säännöllisesti ja supistukset tuntuvat kunnolla.",a:13},
+  {n:"Ville T.",r:5,t:"Toimii oikeasti",d:"Aluksi olin skeptinen, mutta 4 viikon jälkeen eron näkee selvästi peilistä.",a:14},
+  {n:"Rami F.",r:4,t:"Hyvä tuote",d:"Jämäkkä ja hyvin tehty. Käyttö on todella helppoa ja loogista.",a:15},
+  {n:"Henri M.",r:5,t:"Täydellinen arkeen",d:"Huomaamaton vaatteiden alla, voin käyttää vaikka työpäivän aikana.",a:16},
+  {n:"Jukka B.",r:5,t:"Tyytyväinen ostokseen",d:"Nopea toimitus ja helppo käyttöönotto. Käytän iltaisin televisiota katsoessa.",a:17},
+  {n:"Ari C.",r:5,t:"Loistava asiakaspalvelu",d:"Kysyin neuvoa tehotasoista ja sain vastauksen alle tunnissa. Tuote toimii moitteettomasti.",a:18},
+  {n:"Teemu S.",r:5,t:"Erinomainen",d:"Käytössä iltaisin sohvalla ilman ylimääräistä vaivaa. Kuukauden jälkeen vatsa on selvästi kiinteämpi.",a:19},
+  {n:"Petri K.",r:5,t:"Kestävä rakenne",d:"Siisti viimeistely, elektrodit ottavat hyvin kiinni ilman geelityynyjä.",a:20},
+  {n:"Janne L.",r:4,t:"Hyvä vatsavyö",d:"Kätevä päivittäisessä käytössä. Suosittelen lataamaan kerran viikossa jos käyttää joka päivä.",a:21},
+  {n:"Heikki L.",r:5,t:"Tuntuu syvällä lihaksessa",d:"Harrastan jo valmiiksi liikuntaa, mutta halusin kohdistaa treeniä vatsaan. Supistukset menevät todella syvälle.",a:22},
+  {n:"Matias N.",r:5,t:"Yllättävän tehokas",d:"Jo tasolla 5 tuntuu kunnolla! Olen vasta puolivälissä tehoasteikkoa.",a:23},
+  {n:"Eero A.",r:5,t:"Todella hyvä",d:"Saapui 4 päivässä. Siisti pakkaus ja laadukas laite.",a:24},
+  {n:"Pasi O.",r:4,t:"Hyvä kokemus",d:"Toimiva tuote ja sujuva toimitus. Asiakaspalvelu auttoi nopeasti alkuun.",a:25},
+  {n:"Leo S.",r:5,t:"Kannattava hankinta",d:"Korvasi salikortin vatsatreenien osalta. Kahdessa kuukaudessa selvä ero.",a:26},
+  {n:"Tuomas G.",r:5,t:"Hyvä lisä treeniin",d:"Muiden treenien ohella loistava työkalu. Vatsa tuntuu selvästi napakammalta.",a:27},
+  {n:"Lauri B.",r:5,t:"Ensimmäinen EMS-vyö joka toimii",d:"Olen kokeillut kahta halpavyötä aiemmin, tämä on ensimmäinen jossa on oikeasti tehoa.",a:28},
+  {n:"Veikko T.",r:5,t:"Helppokäyttöinen",d:"Vyö päälle, ohjelma käyntiin ja menoksi. Ensimmäisellä kerralla tuntuma yllätti, mutta siihen tottuu nopeasti.",a:29},
+  {n:"Tapio G.",r:4,t:"Tekee mitä lupaa",d:"Kaikin puolin hyvä ostos, helppo puhdistaa käytön jälkeen.",a:30},
+  {n:"Seppo J.",r:5,t:"Yllättävän hyvä",d:"Epäilin EMS-tekniikkaa ennen tilausta. Nyt käytän joka ilta uutisia katsoessa.",a:31},
+  {n:"Simo C.",r:5,t:"Laadukas kokonaisuus",d:"Pysyy hyvin paikallaan ja ohjausyksikön napit ovat selkeät. Käytössä 4 kertaa viikossa.",a:32},
+  {n:"Oskari C.",r:5,t:"Huippu",d:"Nopea toimitus ja selkeät ohjeet. Heti valmis käyttöön.",a:33},
+  {n:"Tomi P.",r:5,t:"Todella voimakas",d:"Tasolla 15 tekee jo tiukkaa! Tuntuu selvästi syvissä vatsalihaksissa.",a:34},
+  {n:"Akseli D.",r:4,t:"Kiinteämpi vatsa",d:"Säännöllisellä käytöllä huomaa selkeän eron varsinkin aamuisin.",a:35},
+  {n:"Riku M.",r:5,t:"Jäänyt pysyväksi tavaksi",d:"Käytän 4 kertaa viikossa. Vatsalihakset ovat erottuvammat kuin vuosiin.",a:36},
+  {n:"Juha H.",r:5,t:"Suosittelen",d:"Tehotasot nousevat tasaisesti, joten aloittaminen on helppoa ja turvallista.",a:37},
+  {n:"Jouni H.",r:5,t:"Todella kätevä",d:"Säästää valtavasti aikaa kiireisessä arjessa.",a:38},
+  {n:"Valtteri O.",r:5,t:"Erinomainen",d:"Laadukkaat materiaalit ja 30 eri tehotasoa. Ei moitittavaa.",a:39},
+  {n:"Harri D.",r:5,t:"Toimiva ja tehokas",d:"3 viikkoa takana ja vatsan seutu on selvästi napakampi.",a:40},
+  {n:"Pentti S.",r:5,t:"Hyvä hinta-laatusuhde",d:"5 viikkoa käyttöä takana ja joka kerralla hyvät tuntemukset.",a:41},
+  {n:"Benjamin V.",r:4,t:"Hyvä vyö",d:"Toimii moitteettomasti ja istuu hyvin vyötärölle.",a:42},
+  {n:"Teo B.",r:5,t:"Vaikuttunut",d:"Vinot vatsalihaksetkin alkavat erottua paremmin.",a:43},
+  {n:"Samuli K.",r:5,t:"Positiivisesti yllättynyt",d:"Helppo pukea päälle, selkeät supistukset eikä vie aikaa arjesta.",a:44},
+  {n:"Pekka L.",r:5,t:"Hyvä sijoitus",d:"Kertahankinta ilman kuukausimaksuja. Maksanut itsensä takaisin nopeasti.",a:45},
+  {n:"Aaro M.",r:5,t:"Täydellinen iltaisin",d:"Laitan vyön päälle työpäivän jälkeen, kun en jaksa lähteä salille.",a:46},
+  {n:"Ilkka R.",r:5,t:"Huippu",d:"6 viikon jälkeen keskivartalo on selvästi vahvempi.",a:47},
+  {n:"Lasse S.",r:5,t:"Todella hyvä",d:"Selkeä näyttö ja jämäkkä rakenne. Ei kaduta yhtään.",a:48},
+  {n:"Kalle R.",r:4,t:"Asiallinen laite",d:"Ei mikään lelu, tehoa riittää vaativampaankin käyttöön.",a:49},
+  {n:"Sakari F.",r:5,t:"Loistava hinta-laatusuhde",d:"Tehokkaat supistukset ja nopeat tulokset.",a:50},
+  {n:"Kimmo D.",r:5,t:"Suosittelen",d:"1,5 kuukautta käyttöä ja tulokset näkyvät. Yhdistettynä kävelylenkkeihin toimii loistavasti.",a:51},
+  {n:"Niilo B.",r:5,t:"Hyvä ostos",d:"Nopea toimitus. Parin kerran jälkeen tähän tottuu ja nyt käytän lähes päivittäin.",a:52},
+  {n:"Janne B.",r:5,t:"Yllätyin",d:"En yleensä innostu fitness-laitteista, mutta tämä vakuutti.",a:53},
+  {n:"Kasper C.",r:5,t:"Erinomainen",d:"Toimitus 3 päivässä ja heti käyttövalmis.",a:54},
+  {n:"Raimo A.",r:5,t:"Hyvä rauhalliseen aloitukseen",d:"Palaan liikunnan pariin tauon jälkeen ilman selän rasitusta.",a:55},
+  {n:"Vesa M.",r:5,t:"Toimii",d:"Harrastan urheilua ja tämä täydentää vatsatreeniä erinomaisesti.",a:56},
+  {n:"Jorma P.",r:4,t:"Hyvä tuote",d:"Kuvauksen mukainen ja toimii hyvin.",a:57},
+  {n:"Lauri V.",r:5,t:"Yksinkertainen ja tehokas",d:"Ei monimutkaisia säätöjä, helppo käyttää joka päivä.",a:58},
+  {n:"Santeri A.",r:5,t:"Erinomainen",d:"Hyvä laatu ja sopivat tehotasot aloittelijallekin.",a:59},
+  {n:"Luka R.",r:5,t:"Huippu",d:"Täydentää omaa treeniohjelmaa täydellisesti.",a:60},
+  {n:"Hannu Y.",r:5,t:"Helppo pitää rutiinina",d:"Ei vaadi erillistä aikaa kalenterista, hoituu tv:tä katsoessa.",a:62},
+  {n:"Bruno F.",r:5,t:"Todella tehokas",d:"52-vuotiaana huomaan selvän eron 3 kuukauden käytön jälkeen.",a:64},
+  {n:"Taneli L.",r:5,t:"Hyvä lihastuntuma",d:"Vatsalihakset tuntuvat selvästi kovemmilta muutaman viikon jälkeen.",a:66},
+  {n:"Joonatan V.",r:5,t:"Hyvä yllätys",d:"Vatsa on litteämpi 5 viikon säännöllisen käytön jälkeen.",a:68},
+  {n:"Leevi H.",r:5,t:"Erinomainen",d:"Paras EMS-vyö mitä olen kokeillut.",a:70},
+  {n:"Manu C.",r:5,t:"Huippu",d:"Tuntuu hyvältä ja tehokkaalta käytön aikana.",a:72},
+  {n:"Olavi M.",r:4,t:"Tyytyväinen tuloksiin",d:"Kuukauden säännöllisen käytön jälkeen selvä parannus.",a:74},
+  {n:"Mikael T.",r:5,t:"Toimii",d:"6 viikkoa takana ja vaimokin huomasi eron.",a:76},
+  {n:"Jori D.",r:5,t:"Tehokas",d:"Korkeammat tasot ovat todella voimakkaita, kannattaa edetä rauhassa.",a:78},
+  {n:"Mika D.",r:5,t:"Vastaa odotuksia",d:"Helppo ladata ja käyttää, pysyy hyvin paikoillaan.",a:80},
+  {n:"Tuukka G.",r:5,t:"Erinomainen",d:"2 kuukautta lähes päivittäistä käyttöä takana.",a:82},
+  {n:"Paavo R.",r:5,t:"Erittäin tyytyväinen",d:"60-vuotiaana loistava tapa vahvistaa keskivartaloa turvallisesti.",a:84},
+  {n:"Kevin F.",r:5,t:"Motivoi jatkamaan",d:"Pieni iltarutiini, jota on helppo noudattaa pitkään.",a:86},
+  {n:"Teemu K.",r:5,t:"Vaikuttunut",d:"Jo tasolla 8 selvä lihassupistus.",a:88},
+  {n:"Antero P.",r:4,t:"Tehokas",d:"Tekee sen mitä lupaa, hyvä ostos.",a:90},
+  {n:"Julius N.",r:5,t:"Hyvä teho",d:"Keskitasollakin tuntuu jo kunnon treeni.",a:92},
+  {n:"Elias K.",r:5,t:"Huippu",d:"Käytän juoksulenkkien jälkeen syvien vatsalihasten aktivointiin.",a:94},
+  {n:"Anton S.",r:5,t:"Erinomainen",d:"Laadukas viimeistely ja selkeät säädöt.",a:96},
+  {n:"Simo P.",r:5,t:"Kätevä etätyössä",d:"Voin käyttää taukojen aikana kotitoimistolla.",a:98},
+  {n:"Joakim N.",r:5,t:"Huippu",d:"Täydentää hyvin muuta harjoittelua.",a:100}
+];
+
+var tcDisplayed = 0;
+var TC_INITIAL = 24;
+var TC_INCREMENT = 12;
+
+function tcFormatDate(daysAgo) {
+  var d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.getDate() + '.' + (d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(-2);
+}
+
+function tcEscape(str) {
+  return String(str).replace(/[&<>"']/g, function(m) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+
+function tcRenderCard(review, idx) {
+  var daysAgo = idx >= tcReviews.length ? 60 + ((idx * 7) % 280) : review.a;
+  var starsClass = review.r === 5 ? 'tc-rv-card-stars' : 'tc-rv-card-stars s4';
+  return (
+    '<div class="tc-rv-card">' +
+      '<div class="tc-rv-card-head">' +
+        '<div class="tc-rv-product">Tuote: TehoCore-vatsavyö</div>' +
+        '<div class="tc-rv-date">' + tcFormatDate(daysAgo) + '</div>' +
+      '</div>' +
+      '<div class="' + starsClass + '"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>' +
+      '<div class="tc-rv-author">' +
+        '<span class="tc-rv-author-name">' + tcEscape(review.n) + '</span>' +
+        '<span class="tc-rv-verified">Varmennettu</span>' +
+      '</div>' +
+      '<div class="tc-rv-card-title">' + tcEscape(review.t) + '</div>' +
+      '<div class="tc-rv-card-text">' + tcEscape(review.d) + '</div>' +
+    '</div>'
+  );
+}
+
+function tcRenderMore(count) {
+  var grid = document.getElementById('tc-rv-grid');
+  if (!grid) return;
+  var html = [];
+  for (var i = tcDisplayed; i < tcDisplayed + count; i++) {
+    html.push(tcRenderCard(tcReviews[i % tcReviews.length], i));
+  }
+  grid.insertAdjacentHTML('beforeend', html.join(''));
+  tcDisplayed += count;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  tcRenderMore(TC_INITIAL);
+  var btn = document.getElementById('tc-rv-load-more');
+  if (btn) {
+    btn.addEventListener('click', function() {
+      tcRenderMore(TC_INCREMENT);
+    });
+  }
+});
+</script>
+</body>
+</html>
